@@ -1,0 +1,659 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "6025ac76-28f5-4ac4-b058-eebd3fc548f7",
+  "prevIds": [
+    "908475a4-0798-4d44-ab29-363592b88b66"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reviews",
+        "userId"
+      ],
+      "writes": [
+        "s|col|public.reviews.userId",
+        "n|col|public.reviews.userId",
+        "e|col|public.reviews.userId"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reviews",
+        "gameId"
+      ],
+      "writes": [
+        "s|col|public.reviews.gameId",
+        "n|col|public.reviews.gameId",
+        "e|col|public.reviews.gameId"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reports",
+        "userId"
+      ],
+      "writes": [
+        "s|col|public.reports.userId",
+        "n|col|public.reports.userId",
+        "e|col|public.reports.userId"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reports",
+        "commentId"
+      ],
+      "writes": [
+        "s|col|public.reports.commentId",
+        "n|col|public.reports.commentId",
+        "e|col|public.reports.commentId"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reports",
+        "reviewId"
+      ],
+      "writes": [
+        "s|col|public.reports.reviewId",
+        "n|col|public.reports.reviewId",
+        "e|col|public.reports.reviewId"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "comments",
+        "userId"
+      ],
+      "writes": [
+        "s|col|public.comments.userId",
+        "n|col|public.comments.userId",
+        "e|col|public.comments.userId"
+      ],
+      "reads": [
+        "n|tbl|public.comments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "comments",
+        "reviewId"
+      ],
+      "writes": [
+        "s|col|public.comments.reviewId",
+        "n|col|public.comments.reviewId",
+        "e|col|public.comments.reviewId"
+      ],
+      "reads": [
+        "n|tbl|public.comments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "comments",
+        "parentId"
+      ],
+      "writes": [
+        "s|col|public.comments.parentId",
+        "n|col|public.comments.parentId",
+        "e|col|public.comments.parentId"
+      ],
+      "reads": [
+        "n|tbl|public.comments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reviews"
+      ],
+      "writes": [
+        "s|fk|public.reviews.reviews_userId_users_id_fkey",
+        "n|fk|public.reviews.reviews_userId_users_id_fkey",
+        "e|fk|public.reviews.reviews_userId_users_id_fkey",
+        "n|con|public.reviews.reviews_userId_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.reviews.userId",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reviews"
+      ],
+      "writes": [
+        "s|fk|public.reviews.reviews_gameId_games_id_fkey",
+        "n|fk|public.reviews.reviews_gameId_games_id_fkey",
+        "e|fk|public.reviews.reviews_gameId_games_id_fkey",
+        "n|con|public.reviews.reviews_gameId_games_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|tbl|public.games",
+        "n|sch|public",
+        "n|col|public.reviews.gameId",
+        "n|col|public.games.id",
+        "e|uniqueness|public.games.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reports"
+      ],
+      "writes": [
+        "s|fk|public.reports.reports_userId_users_id_fkey",
+        "n|fk|public.reports.reports_userId_users_id_fkey",
+        "e|fk|public.reports.reports_userId_users_id_fkey",
+        "n|con|public.reports.reports_userId_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.reports.userId",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reports"
+      ],
+      "writes": [
+        "s|fk|public.reports.reports_commentId_comments_id_fkey",
+        "n|fk|public.reports.reports_commentId_comments_id_fkey",
+        "e|fk|public.reports.reports_commentId_comments_id_fkey",
+        "n|con|public.reports.reports_commentId_comments_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|tbl|public.comments",
+        "n|sch|public",
+        "n|col|public.reports.commentId",
+        "n|col|public.comments.id",
+        "e|uniqueness|public.comments.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reports"
+      ],
+      "writes": [
+        "s|fk|public.reports.reports_reviewId_reviews_id_fkey",
+        "n|fk|public.reports.reports_reviewId_reviews_id_fkey",
+        "e|fk|public.reports.reports_reviewId_reviews_id_fkey",
+        "n|con|public.reports.reports_reviewId_reviews_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|col|public.reports.reviewId",
+        "n|col|public.reviews.id",
+        "e|uniqueness|public.reviews.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "comments"
+      ],
+      "writes": [
+        "s|fk|public.comments.comments_userId_users_id_fkey",
+        "n|fk|public.comments.comments_userId_users_id_fkey",
+        "e|fk|public.comments.comments_userId_users_id_fkey",
+        "n|con|public.comments.comments_userId_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.comments",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.comments.userId",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "comments"
+      ],
+      "writes": [
+        "s|fk|public.comments.comments_reviewId_reviews_id_fkey",
+        "n|fk|public.comments.comments_reviewId_reviews_id_fkey",
+        "e|fk|public.comments.comments_reviewId_reviews_id_fkey",
+        "n|con|public.comments.comments_reviewId_reviews_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.comments",
+        "n|sch|public",
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|col|public.comments.reviewId",
+        "n|col|public.reviews.id",
+        "e|uniqueness|public.reviews.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "comments"
+      ],
+      "writes": [
+        "s|fk|public.comments.comments_parentId_comments_id_fkey",
+        "n|fk|public.comments.comments_parentId_comments_id_fkey",
+        "e|fk|public.comments.comments_parentId_comments_id_fkey",
+        "n|con|public.comments.comments_parentId_comments_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.comments",
+        "n|sch|public",
+        "n|tbl|public.comments",
+        "n|sch|public",
+        "n|col|public.comments.parentId",
+        "n|col|public.comments.id",
+        "e|uniqueness|public.comments.id"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "reports"
+      ],
+      "writes": [
+        "s|ck|public.reports.report_target_check",
+        "n|ck|public.reports.report_target_check",
+        "e|ck|public.reports.report_target_check",
+        "n|con|public.reports.report_target_check"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|col|public.reports.commentId",
+        "n|col|public.reports.reviewId"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews",
+        "name": "userId",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews",
+        "name": "gameId",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reports",
+        "name": "userId",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reports",
+        "name": "commentId",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reports",
+        "name": "reviewId",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "comments",
+        "name": "userId",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "comments",
+        "name": "reviewId",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "comments",
+        "name": "parentId",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews",
+        "name": "reviews_userId_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reviews",
+        "name": "reviews_gameId_games_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "gameId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "games",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reports",
+        "name": "reports_userId_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reports",
+        "name": "reports_commentId_comments_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "commentId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "comments",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reports",
+        "name": "reports_reviewId_reviews_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "reviewId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "reviews",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "comments",
+        "name": "comments_userId_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "comments",
+        "name": "comments_reviewId_reviews_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "reviewId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "reviews",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "comments",
+        "name": "comments_parentId_comments_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "parentId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "comments",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "reports",
+        "name": "report_target_check",
+        "value": "(\"commentId\" IS NOT NULL) <> (\"reviewId\" IS NOT NULL)",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

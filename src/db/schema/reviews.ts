@@ -1,4 +1,6 @@
-import { pgTable, serial, integer, text, date } from "drizzle-orm/pg-core";
+import { pgTable, serial, integer, text, date, uuid } from "drizzle-orm/pg-core";
+import { usersTable } from "./users";
+import { gamesTable } from "./games";
 
 export const reviewsTable = pgTable("reviews", {
     id: serial().primaryKey(),
@@ -6,4 +8,6 @@ export const reviewsTable = pgTable("reviews", {
     description: text().notNull(),
     rating: integer().notNull().default(0),
     postedAt: date().notNull().defaultNow(),
+    userId: uuid().notNull().references(() => usersTable.id, { onDelete: "cascade" }),
+    gameId: integer().notNull().references(() => gamesTable.id, { onDelete: "cascade" }),
 });
