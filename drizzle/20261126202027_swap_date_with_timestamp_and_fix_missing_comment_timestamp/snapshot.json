@@ -1,0 +1,125 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "529f6f1d-36f9-4f87-a9b8-1224892a5f2a",
+  "prevIds": [
+    "6025ac76-28f5-4ac4-b058-eebd3fc548f7"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "comments",
+        "postedAt"
+      ],
+      "writes": [
+        "s|col|public.comments.postedAt",
+        "n|col|public.comments.postedAt",
+        "e|col|public.comments.postedAt"
+      ],
+      "reads": [
+        "n|tbl|public.comments",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reports",
+        "createdAt"
+      ],
+      "writes": [
+        "s|colprop|public.reports.createdAt.type",
+        "s|colprop|public.reports.createdAt.default"
+      ],
+      "reads": [
+        "n|tbl|public.reports",
+        "n|sch|public",
+        "n|col|public.reports.createdAt"
+      ],
+      "sqlHash": "f2f82d9d0a2bcd7e"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "reviews",
+        "postedAt"
+      ],
+      "writes": [
+        "s|colprop|public.reviews.postedAt.type",
+        "s|colprop|public.reviews.postedAt.default"
+      ],
+      "reads": [
+        "n|tbl|public.reviews",
+        "n|sch|public",
+        "n|col|public.reviews.postedAt"
+      ],
+      "sqlHash": "c4b5200bf5f02300"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "registeredAt"
+      ],
+      "writes": [
+        "s|colprop|public.users.registeredAt.type",
+        "s|colprop|public.users.registeredAt.default"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.users.registeredAt"
+      ],
+      "sqlHash": "8b6bb0a3cda9f6e3"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "comments",
+        "name": "postedAt",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"reports\",\"createdAt\"]",
+      "set": {
+        "type": "timestamp"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"reviews\",\"postedAt\"]",
+      "set": {
+        "type": "timestamp"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"users\",\"registeredAt\"]",
+      "set": {
+        "type": "timestamp"
+      }
+    }
+  ]
+}
