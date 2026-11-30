@@ -21,6 +21,4 @@ To run:
 bun run dev
 ```
 
-![alttext](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLbCusK8ruoaY5oyhwP9ppYNCZQvzwhOc-UR_Yprb2VA&s=10)
-
 open http://localhost:3000
